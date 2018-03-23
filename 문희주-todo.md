@@ -11,21 +11,6 @@
 
 
 ```
-select * from recommendation;
-
-
 select code, avg(point) from recommendation
-group by code order by point asc;
-
-
-select l.code, avg(r.avgPoint)
-from recommendation l
-inner join (
-  select 
-   code, avg(point) as avgPoint 
-  from recommendation 
-  group by code
-) r
-  on l.code = r.code
-order by point asc
+group by code order by point desc;
 ```
