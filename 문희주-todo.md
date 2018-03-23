@@ -11,6 +11,7 @@
 
 
 ```
-select code, avg(point) from recommendation
-group by code order by point desc;
+select re.code, avg(re.point), api.placename from recommendation as re, apidata as api 
+where re.code=api.code
+group by re.code order by re.point desc;
 ```
